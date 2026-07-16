@@ -45,6 +45,8 @@ class CoachResponse(BaseModel):
     answer: str
     tools_used: list[str] = []
     sources: list[Source] = []
+    refused: bool = False
+    refusal_reason: str | None = None
 
 
 # --- Admin / ops ---
