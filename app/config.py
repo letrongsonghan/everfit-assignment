@@ -25,6 +25,9 @@ class Settings(BaseSettings):
     embedding_model: str = "text-embedding-3-small"
     openai_api_key: str | None = None
 
+    # --- Workout history data source (Feature 2) ---
+    workout_data_path: Path = Path("sample-data/workout-history.json")
+
     # --- Vector store (FAISS on disk) ---
     faiss_index_dir: Path = Path("data/faiss_index")
     knowledge_base_dir: Path = Path("knowledge-base")
