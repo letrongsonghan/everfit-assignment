@@ -54,6 +54,7 @@ class HealthResponse(BaseModel):
     version: str
     llm_model: str
     tracing_enabled: bool
+    index_warmed: bool
     prompts: dict
 
 

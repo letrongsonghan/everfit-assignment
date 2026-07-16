@@ -4,6 +4,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Request
 
 from app.config import get_settings
+from app.retrieval.vectorstore import is_warmed
 from app.schemas import HealthResponse, PromptReloadResponse
 
 router = APIRouter(tags=["admin"])
@@ -19,6 +20,7 @@ def health(request: Request) -> HealthResponse:
         version=settings.app_version,
         llm_model=settings.llm_model,
         tracing_enabled=bool(settings.langsmith_tracing and settings.langsmith_api_key),
+        index_warmed=is_warmed(),
         prompts=registry.info(),
     )
 

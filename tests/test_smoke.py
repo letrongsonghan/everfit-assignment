@@ -16,6 +16,9 @@ def test_health_ok():
         assert body["llm_model"]  # non-empty
         # Prompts load from committed fallbacks when LangSmith is disabled.
         assert body["prompts"]["rag_answer"] == "fallback"
+        # index_warmed reflects the process-global vectorstore cache; assert it's exposed
+        # as a bool (its value depends on whether other tests warmed the cache first).
+        assert isinstance(body["index_warmed"], bool)
 
 
 def test_feature_routes_registered():

@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     # --- Vector store (FAISS on disk) ---
     faiss_index_dir: Path = Path("data/faiss_index")
     knowledge_base_dir: Path = Path("knowledge-base")
+    # Warm (build/load) the index at startup so the cold start is paid at boot, not on
+    # the first /ask. Disabled in the hermetic test suite (see tests/conftest.py).
+    warm_index_on_startup: bool = True
 
     # --- LangSmith: tracing + prompt registry ---
     langsmith_tracing: bool = False
