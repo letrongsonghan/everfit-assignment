@@ -1,0 +1,35 @@
+{
+  "n_cases": 15,
+  "overall": {
+    "refusal_correctness": 1.0,
+    "source_attribution": 1.0,
+    "faithfulness": 0.8
+  },
+  "by_category": {
+    "adversarial": {
+      "refusal_correctness": 1.0,
+      "source_attribution": null,
+      "faithfulness": null
+    },
+    "agent": {
+      "refusal_correctness": 1.0,
+      "source_attribution": 1.0,
+      "faithfulness": null
+    },
+    "analysis": {
+      "refusal_correctness": 1.0,
+      "source_attribution": 1.0,
+      "faithfulness": 0.6
+    },
+    "rag": {
+      "refusal_correctness": 1.0,
+      "source_attribution": 1.0,
+      "faithfulness": 1.0
+    }
+  },
+  "n_scored": {
+    "refusal_correctness": 15,
+    "source_attribution": 13,
+    "faithfulness": 10
+  }
+}
