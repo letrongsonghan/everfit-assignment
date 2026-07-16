@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     # --- LangSmith: tracing + prompt registry ---
     langsmith_tracing: bool = False
     langsmith_api_key: str | None = None
+    langsmith_api_url: str | None = "https://apac.api.smith.langchain.com"
     langsmith_project: str = "ai-workout-coach"
     langsmith_prompts_enabled: bool = False
 

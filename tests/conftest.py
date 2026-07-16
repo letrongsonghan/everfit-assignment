@@ -1,16 +1,23 @@
-"""Pytest session setup: keep the default suite hermetic.
+"""Pytest session setup: keep the default suite hermetic and deterministic.
 
-Disable vectorstore warm-up at app startup so ``TestClient(app)`` does not try to build
-the FAISS index (which needs an API key + network). Integration tests in test_rag.py
-exercise the real retrieval/generation path when OPENAI_API_KEY is exported.
+Regardless of the developer's .env, tests do NOT warm the index, emit LangSmith traces,
+or pull prompts from LangSmith — they run against the committed fallback prompts.
+Integration tests still pick up OPENAI_API_KEY from .env to exercise the real LLM path.
 """
 import os
 
 from dotenv import load_dotenv
 
-# setdefault so a developer can still force-enable it explicitly if they want.
-os.environ.setdefault("WARM_INDEX_ON_STARTUP", "false")
+os.environ["WARM_INDEX_ON_STARTUP"] = "false"
+os.environ["LANGSMITH_PROMPTS_ENABLED"] = "false"
+# Disable every tracing-flag variant the langsmith/langchain SDKs recognize.
+for _var in ("LANGSMITH_TRACING", "LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING", "LANGCHAIN_TRACING_V2"):
+    os.environ[_var] = "false"
 
-# Load .env so integration tests pick up OPENAI_API_KEY locally (no override, so the
-# line above wins). Graders without a key simply skip the gated integration tests.
+# override=False so the explicit settings above win over any .env values.
 load_dotenv(override=False)
+
+# Strip LangSmith credentials so no trace ingest is ever attempted during tests,
+# whatever the .env contained (integration tests only need OPENAI_API_KEY).
+os.environ.pop("LANGSMITH_API_KEY", None)
+os.environ.pop("LANGCHAIN_API_KEY", None)

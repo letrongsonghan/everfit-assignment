@@ -32,6 +32,9 @@ def configure_runtime(settings: Settings) -> dict:
             os.environ[key] = settings.langsmith_api_key
         for key in ("LANGSMITH_PROJECT", "LANGCHAIN_PROJECT"):
             os.environ[key] = settings.langsmith_project
+        if settings.langsmith_api_url:  # route traces to the configured region (e.g. APAC)
+            for key in ("LANGSMITH_ENDPOINT", "LANGCHAIN_ENDPOINT"):
+                os.environ[key] = settings.langsmith_api_url
         report["tracing"] = True
     else:
         for key in ("LANGSMITH_TRACING", "LANGCHAIN_TRACING_V2"):
