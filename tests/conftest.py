@@ -17,7 +17,8 @@ for _var in ("LANGSMITH_TRACING", "LANGSMITH_TRACING_V2", "LANGCHAIN_TRACING", "
 # override=False so the explicit settings above win over any .env values.
 load_dotenv(override=False)
 
-# Strip LangSmith credentials so no trace ingest is ever attempted during tests,
-# whatever the .env contained (integration tests only need OPENAI_API_KEY).
-os.environ.pop("LANGSMITH_API_KEY", None)
-os.environ.pop("LANGCHAIN_API_KEY", None)
+# Blank LangSmith credentials so no trace ingest is attempted during tests, whatever
+# the .env contained. Set empty (not pop) so app startup's load_dotenv(override=False)
+# can't re-introduce them. Integration tests only need OPENAI_API_KEY.
+os.environ["LANGSMITH_API_KEY"] = ""
+os.environ["LANGCHAIN_API_KEY"] = ""

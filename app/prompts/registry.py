@@ -49,7 +49,7 @@ class PromptRegistry:
             return {"enabled": True, "pulled": [], "failed": [{"error": str(exc)}],
                     "prompts": self.info()}
 
-        client = Client(api_key=self._settings.langsmith_api_key, api_url=self._settings.langsmith_api_url)
+        client = Client()
         pulled: list[str] = []
         failed: list[dict] = []
         for key, spec in fallback.PROMPTS.items():
