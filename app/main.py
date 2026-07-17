@@ -14,11 +14,11 @@ from fastapi import FastAPI
 
 from app.api import routes_admin, routes_agent, routes_analysis, routes_rag
 from app.config import get_settings
-from app.observability import configure_runtime
+from app.observability import configure_logging, configure_runtime
 from app.prompts.registry import PromptRegistry
 from app.retrieval.vectorstore import get_vectorstore
 
-logging.basicConfig(level=logging.INFO)
+configure_logging()
 logger = logging.getLogger(__name__)
 
 

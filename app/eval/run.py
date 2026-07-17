@@ -17,7 +17,7 @@ from app.config import get_settings
 from app.eval.dataset import CASES
 from app.eval.evaluators import METRICS, evaluate_case
 from app.eval.targets import run_case
-from app.observability import configure_runtime
+from app.observability import configure_logging, configure_runtime
 from app.prompts.registry import PromptRegistry
 
 logger = logging.getLogger(__name__)
@@ -28,7 +28,7 @@ def _mean(values: list[float]) -> float | None:
 
 
 def main() -> None:
-    logging.basicConfig(level=logging.INFO)
+    configure_logging()
     settings = get_settings()
     if not settings.openai_api_key:
         raise SystemExit("OPENAI_API_KEY is required to run the evaluation.")

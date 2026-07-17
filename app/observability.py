@@ -16,6 +16,30 @@ from app.config import Settings
 logger = logging.getLogger(__name__)
 
 
+def configure_logging(level: int = logging.INFO) -> None:
+    """Give the app's own loggers (the ``app.*`` namespace) a distinct, timestamped and
+    indented format so they stand out from the default-formatted uvicorn / httpx / faiss
+    lines. Third-party loggers keep their default format on the root logger.
+    """
+    logging.basicConfig(level=level)  # root handler: third-party libs (httpx, faiss, uvicorn)
+
+    app_logger = logging.getLogger("app")
+    app_logger.setLevel(level)
+    # Attach our formatter once (re-init on reload/tests must not stack handlers).
+    if not any(getattr(h, "_awc_app_handler", False) for h in app_logger.handlers):
+        handler = logging.StreamHandler()
+        handler._awc_app_handler = True  # marker so we don't add a second handler
+        handler.setFormatter(
+            logging.Formatter(
+                fmt="\t%(asctime)s [%(levelname)s] %(name)s — %(message)s",
+                datefmt="%Y-%m-%d %H:%M:%S",
+            )
+        )
+        app_logger.addHandler(handler)
+    # Handle app records with our formatter only; don't also emit them via root.
+    app_logger.propagate = False
+
+
 def configure_runtime(settings: Settings) -> dict:
     """Propagate settings into env vars the underlying SDKs read. Returns a
     secret-free report of what was enabled."""
